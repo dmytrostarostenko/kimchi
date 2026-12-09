@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs"
 import { homedir } from "node:os"
 import { basename, extname, isAbsolute, join, relative, resolve, sep } from "node:path"
 import type { ExtensionAPI, ExtensionContext, InlineExtension, ToolCallEvent } from "@earendil-works/pi-coding-agent"
@@ -1089,7 +1088,7 @@ function registerPermissions(pi: ExtensionAPI, options: GateOptions): void {
 	pi.on("session_start", async (_event, ctx) => {
 		bundledSkillCliRoot = resolveBundledSkillsDir()
 		const bridgeDir = join(resolveAuxiliaryFilesDir(process.env, homedir(), process.execPath), "bridge")
-		bridgeBundleRoot = existsSync(bridgeDir) ? bridgeDir : null
+		bridgeBundleRoot = bridgeDir
 		if (isWorker) {
 			// Keep child approvals and the last parent snapshot across runs of the
 			// same child. Resume may follow fork adoption, when the old parent
@@ -2104,7 +2103,11 @@ function registerPermissions(pi: ExtensionAPI, options: GateOptions): void {
 		// behind the classifier.
 		if ((toolName === "write" || toolName === "edit") && bridgeBundleRoot !== null) {
 			const bundleRoot = bridgeBundleRoot
-			if (writeEditTargetPaths(input).some((target) => isUnderBundledSkillsDir(target, bundleRoot, ctx.cwd))) {
+			if (
+				writeEditTargetPaths(input).some((target) =>
+					isUnderBundledSkillsDir(target, bundleRoot, ctx.cwd, undefined, true),
+				)
+			) {
 				emitToolDecision(pi, event, getRuntimePermissionMode().mode, "reject", "bridge_bundle_dir_deny")
 				return {
 					block: true,
