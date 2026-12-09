@@ -15,7 +15,7 @@ VERSION=v0.1.0-rc.1
 # The bridge commit VERSION labels when SOURCE=package. The updater reinstalls the plugins only
 # when the label changes, so a new pin in package.json needs a new VERSION and this line updated
 # with it (scripts/check-bridge-pin.js fails otherwise).
-VERSION_COMMIT=8a7eb391968fd9a80a83477b731b728ff53fd6ef
+VERSION_COMMIT=5f287e212e066ff2819d383388e41bb80dbdafb8
 ASSET=kimchi-bridge.tar.gz
 
 TEMP_DIR="$(mktemp -d)"
